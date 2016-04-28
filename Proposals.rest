@@ -1,0 +1,6 @@
+================
+Proposed changes
+================
+
+- `Client-side conflict resolution <Client_Side_Conflict_Resolution>`_
+
