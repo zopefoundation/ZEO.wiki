@@ -37,6 +37,7 @@ with and without the threaded event loop.  Because I was focused on
 client performance, I used a single client and other default options.
 The best-of-3 results on my mac (2.3 Ghz Core I7, four cores) for Python 3.5:
 
+======== ========  ========
 Test     Asyncore  Threaded
 ======== ========  ========
 add        2779      2308
@@ -53,6 +54,7 @@ I also tried this with `uvloop
 than the standard event loop, and using the `experimental byteserver
 <https://github.com/jimfulton/byteserver>`_:
 
+======== ========  ========  ===================
 Test     Asyncore  Threaded  Threaded+byteserver
 ======== ========  ========  ===================
 add        2612      2514           1545
@@ -64,6 +66,7 @@ prefetch   565        566            540
 
 I also tested with Python 2.7:
 
+======== ========  ========  ===================
 Test     Asyncore  Threaded  Threaded+byteserver
 ======== ========  ========  ===================
 add        16519     6778            6130
@@ -107,6 +110,7 @@ waiting on futures with a timeout, which is wildly expensive in
 Python 2. If, when waiting for results, I don't supply a timeout, I
 get much better results:
 
+======== ========  ========  ===================
 Test     Asyncore  Threaded  Threaded+byteserver
 ======== ========  ========  ===================
 add        3002      2278          1574
@@ -146,8 +150,6 @@ I used the following script::
         assert storage._call('loadBefore', z64, maxtid) == expected
     print('storage', (time.time() - start) / reps * 1000000)
 
-
-
     runner = storage._server
     loop = runner.loop
     protocol = runner.client.protocol
@@ -184,6 +186,7 @@ consecutively in 2 ways (both of which bypass the ZEO client cache):
 
 Here are best-of-three results:
 
+==============  =======  ================  ========================
 test            asyncio  asyncio w uvloop  threaded (uvloop server)
 ==============  =======  ================  ========================
 cross-thread      213         120                  121
@@ -192,6 +195,7 @@ within thread     152          98                  102
 
 And using byteserver:
 
+==============  =======  ================  ========================
 test            asyncio  asyncio w uvloop        threaded
 ==============  =======  ================  ========================
 cross-thread      152         115                   80
@@ -199,6 +203,8 @@ within thread      98          72                   61
 ==============  =======  ================  ========================
 
 So the benefit of the threaded event loop are less than I remembered.
+
+Note that these tests were done with Python 3.5.
 
 Summary
 =======
